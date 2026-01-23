@@ -3,7 +3,6 @@
 import { useRouter, useParams } from "next/navigation";
 import { useBookings } from "../../reserve/page";
 import { useState } from "react";
-import "./cancel.css";
 
 
 export default function CancelBooking() {
@@ -20,7 +19,7 @@ export default function CancelBooking() {
       return;
     }
     cancelBooking(bookingId, selectedReason);
-    router.push("/booking"); // العودة لصفحة MyBookings
+    router.push("/booking");
   };
 
   const handleKeep = () => {
@@ -28,35 +27,53 @@ export default function CancelBooking() {
   };
 
   return (
-    <div className="modal-container">
-      <div className="modal">
-        <h2 className="titlec">Cancel Booking Request</h2>
-        <p className="descriptionc">This action cannot be undone.</p>
+    <div className="w-screen h-screen flex justify-center items-center">
+            
+      
+      <div className="h-[40vh] w-[30vw] bg-green-200 p-[50px]">
+        <h2 className="text-2xl font-bold text-center mb-3 text-black">
+          Cancel Booking Request
+        </h2>
 
-        <div className="reason-list">
-          <label className="sectionLabel">
-            <input type="radio" name="reason" value="Change of plans" checked={selectedReason === "Change of plans"} onChange={e => setSelectedReason(e.target.value)} />
-            Change of plans
-          </label>
-          <label className="sectionLabel">
-            <input type="radio" name="reason" value="Found another tour" checked={selectedReason === "Found another tour"} onChange={e => setSelectedReason(e.target.value)} />
-            Found another tour
-          </label>
-          <label className="sectionLabel">
-            <input type="radio" name="reason" value="Personal reasons" checked={selectedReason === "Personal reasons"} onChange={e => setSelectedReason(e.target.value)} />
-            Personal reasons
-          </label>
-          <label className="sectionLabel">
-            <input type="radio" name="reason" value="Other" checked={selectedReason === "Other"} onChange={e => setSelectedReason(e.target.value)} />
-            Other
-          </label>
+        <p className="text-center text-gray-600 mb-6 text-sm">
+          This action cannot be undone.
+        </p>
+
+        <div className="flex flex-col mb-6">
+          {[
+            "Change of plans",
+            "Found another tour",
+            "Personal reasons",
+            "Other",
+          ].map((reason) => (
+            <label
+              key={reason}
+              className="font-thin mb-3 text-black flex items-center gap-2"
+            >
+              <input
+                type="radio"
+                name="reason"
+                value={reason}
+                checked={selectedReason === reason}
+                onChange={(e) => setSelectedReason(e.target.value)}
+              />
+              {reason}
+            </label>
+          ))}
         </div>
 
-        <div className="modal-actions">
-          <button className="cancelBtn" onClick={handleConfirm}>
+        <div className="flex gap-3 mb-5 max-[480px]:flex-col">
+          <button
+            onClick={handleConfirm}
+            className="flex-1 py-3 rounded-md text-sm font-semibold bg-red-700 text-white hover:bg-white hover:text-red-700 transition"
+          >
             Confirm Cancellation
           </button>
-          <button className="keepBtn" onClick={handleKeep}>
+
+          <button
+            onClick={handleKeep}
+            className="flex-1 py-3 rounded-md text-sm font-semibold bg-emerald-500 text-white hover:bg-white hover:text-emerald-500 transition"
+          >
             Keep Booking
           </button>
         </div>
